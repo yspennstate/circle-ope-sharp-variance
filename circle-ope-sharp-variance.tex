@@ -1,0 +1,596 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Sharp variance bounds for powers in orthogonal polynomial ensembles on the unit circle},
+  pdfauthor={Yitzchak Shmalo}
+}
+\usepackage[capitalise,nameinlink]{cleveref}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Pol}{\mathcal{E}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\anchor}[1]{\leavevmode\phantomsection\label{#1}}
+
+\title{Sharp variance bounds for powers in orthogonal polynomial\\ ensembles on the unit circle}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\pagestyle{plain}
+
+\begin{abstract}
+Consider the $N$-point orthogonal polynomial ensemble of a probability measure $\mu$ on the unit circle, with Verblunsky coefficients $\alpha_j$, and put $\theta=\arccos|\alpha_{N-1}|$. We determine the supremum of $\Var\sum_j z_j^n$ over all $\mu$ with a given $\theta$: it equals $\max_{1\le k\le\min(|n|,N)}k\sin^2\min(|n|\theta/k,\pi/2)$. The upper bound follows from the triangle inequality for principal angles between subspaces. Explicit measures attain or approach the supremum; the basic ones live on two alternating sets of $k$ points, with masses inversely proportional to the product of the distances to the other points. We identify ranges of $|n|\theta$ in which the supremum is attained and in which it is not, and we obtain the best bound that is linear in $|n|$. For Jacobi matrices with positive off-diagonal entries and a prescribed entry $a_N$, an upper bound for the variance at time $t$ and the best constant in a bound linear in $a_N|t|$ are known (Y.~Shmalo, doi:10.5281/zenodo.25668610, Theorem~2.2). We show that this upper bound is the supremum at every time $t$, which was known for $a_N|t|\le\pi/2$, that it is not attained when $0<a_N|t|\le N\pi/2$, and we extend the formula to block Jacobi matrices.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification:} Primary 42C05; Secondary 15A42, 47B36, 60G55.\\
+\textbf{Keywords:} orthogonal polynomial ensembles, Verblunsky coefficients, linear statistics, principal angles, Jacobi matrices, sharp variance bounds.
+
+\section{Introduction and results}\label{sec:intro}
+
+\subsection{The problem}
+\leavevmode\phantomsection\label{nt:mu}Let $\mu$ be a probability measure on the unit circle $\T$ whose support has at least $N\ge1$ points. The \emph{orthogonal polynomial ensemble} of size $N$ is the random set of points $z_1,\dots,z_N$ with law
+\begin{equation}\label{eq:ope}
+\frac1{N!}\det\bigl[K_N(z_i,z_j)\bigr]_{i,j=1}^N\,d\mu(z_1)\cdots d\mu(z_N),
+\qquad K_N(z,w)=\sum_{j=0}^{N-1}p_j(z)\overline{p_j(w)},
+\end{equation}
+where $p_0,p_1,\dots$ are the orthonormal polynomials in $L^2(\mu)$. For $n\in\Z$ we study
+\begin{equation}\label{eq:Vdef}
+V_{N,n}(\mu)=\E\,\Bigl|\sum_{j=1}^N z_j^n-\E\sum_{j=1}^N z_j^n\Bigr|^2 .
+\end{equation}
+\leavevmode\phantomsection\label{nt:alpha}Let $\Phi_j$ be the monic orthogonal polynomial of degree $j$, $\Phi_j^*(z)=z^j\overline{\Phi_j(1/\bar z)}$ its reversed polynomial, and $\alpha_j$ the Verblunsky coefficients, with the convention of \cite{SimonFoot}:
+\begin{equation}\label{eq:szego}
+\Phi_{j+1}(z)=z\Phi_j(z)-\bar\alpha_j\Phi_j^*(z),\qquad \|\Phi_{j+1}\|^2=(1-|\alpha_j|^2)\|\Phi_j\|^2 .
+\end{equation}
+Here $|\alpha_{N-1}|\le1$, with equality precisely when $\mu$ has exactly $N$ points (and then $\Phi_N=0$ in $L^2(\mu)$). The quantity that governs $V_{N,n}$ is the angle
+\begin{equation}\label{eq:theta}
+\theta_N(\mu)=\arccos|\alpha_{N-1}(\mu)|\in[0,\pi/2].
+\end{equation}
+
+\subsection{Background}
+Let \leavevmode\phantomsection\label{nt:EU}$\Pol=\Pol_N=\spann\{1,z,\dots,z^{N-1}\}\subset L^2(\mu)$, let $P$ be the orthogonal projection onto $\Pol$, $Q=I-P$, and let $U$ be multiplication by $z$. By a standard identity (\cref{lem:var}), $V_{N,n}(\mu)=\|QU^nP\|_{\HS}^2$, and therefore $V_{N,n}\le\min(|n|,N)$. Two further elementary bounds are available. The Christoffel--Darboux argument of Pastur and Shcherbina, given for the real line in \cite[Lemma~4.1]{Hardy18}, uses only the Lipschitz constant of the test function; on the circle it gives $V_{N,n}\le n^2(1-|\alpha_{N-1}|^2)$. A trace-norm estimate of the commutator $[U^n,P]$, the counterpart of the argument by which \cite[Theorem~1.1]{ShmaloSFF} bounds the variance by $a_N|t|$ on the line, gives $V_{N,n}\le|n|(1-|\alpha_{N-1}|^2)^{1/2}$. Variance bounds of this kind are a basic input in the study of fluctuations of these ensembles; see for instance \cite{BreuerDuits16,BreuerOfner25}.
+
+The sines of the principal angles between $\Pol$ and $U^n\Pol$ are the singular values of $QU^nP$. Principal angles, measured in any symmetric gauge norm, define metrics on Grassmannians; see Neretin \cite{Neretin01}, the theorem of Qiu, Zhang and Li in the majorisation form \cite[Theorem~3.1]{KnyazevArgentati07} used below, and \cite[Theorem~4.10]{ALV} for the description as Finsler distances. It follows that the angles move no faster than the singular values of the off-diagonal part of the generator, so the upper bounds in this paper are consequences of known geometry. Particular cases are the bound for the largest angle \cite[Theorem~3.6]{AlbeverioMotovilov22} and the Grassmannian quantum speed limit for the root sum of squares of the angles \cite[equation~(31)]{HAS22}. For Jacobi matrices with positive off-diagonal entries, the deduction of variance bounds from this geometry was carried out in \cite[Theorem~2.2]{ShmaloSFF}, which bounds the sum of the angles between the span of the first $N$ basis vectors and its image under $e^{itJ}$ and determines the best linear constant; it is recalled in \cref{sec:jacresults}. For $n=1$ one has $V_{N,1}=1-|\alpha_{N-1}|^2$ exactly (\cref{lem:onestep}), and for $N=1$ the geometric bound is the triangle inequality for angles between lines: $|\int z^nd\mu|\ge\cos(n\arccos|\int z\,d\mu|)$ whenever the argument of the cosine on the right is at most $\pi/2$, with equality for suitable two-point measures.
+
+The present paper concerns how far these bounds are attained. On the unit circle it gives the supremum of the variance for every power $n$ and every $N$ (\cref{thm:main}), the basic measures in closed form (\cref{prop:construction}), statements on attainment and non-attainment (\cref{thm:attain}), and the best bound linear in $|n|$ (\cref{cor:linear}). For Jacobi matrices, where the upper bounds and the best linear constant are those of \cite[Theorem~2.2]{ShmaloSFF}, it adds the supremum at each time $t$ with $a_N|t|>\pi/2$, finite extremal matrices for $N\ge2$, the non-attainment of the supremum for $0<a_N|t|\le N\pi/2$, and the version for block Jacobi matrices (\cref{thm:jacobi,thm:block}).
+
+\subsection{Results for the circle}
+For an integer $m\ge1$ and $x\ge0$ define
+\begin{equation}\label{eq:F}
+F_m(x)=\max_{1\le k\le m}\,k\sin^2\Bigl(\min\Bigl(\frac xk,\frac\pi2\Bigr)\Bigr).
+\end{equation}
+
+\begin{theorem}\leavevmode\phantomsection\label{thm:main}
+Let $N\ge1$, $n\in\Z\setminus\{0\}$, $\theta\in[0,\pi/2]$ and $m=\min(|n|,N)$. Then
+\begin{equation}\label{eq:main}
+\sup\{V_{N,n}(\mu):\theta_N(\mu)=\theta\}=F_m(|n|\theta).
+\end{equation}
+The supremum over $\{\mu:\theta_N(\mu)\le\theta\}$ has the same value.
+\end{theorem}
+
+In particular, for $|n|\theta\le\pi/2$ the supremum is $\sin^2(n\theta)$ for every $N$.
+
+To describe when the supremum is attained, \leavevmode\phantomsection\label{nt:cm}set $c_1=0$, and for $m\ge2$ let $c_m$ be the unique $x\in(0,(m-1)\pi/2]$ with
+\begin{equation}\label{eq:cm}
+m\sin^2\frac xm=(m-1)\sin^2\frac x{m-1}
+\end{equation}
+(\cref{lem:cm}). Then $c_2=\pi/2$, the $c_m$ increase, and for $x>0$ the index $k=m$ attains the maximum in \eqref{eq:F} exactly when $x\ge c_m$.
+
+\begin{theorem}\label{thm:attain}
+Under the assumptions of \cref{thm:main}, let $\theta>0$.
+\begin{enumerate}
+\item If $|n|\theta\ge c_m$, the supremum in \eqref{eq:main} is attained.
+\item If $m\ge2$ and $|n|\theta<\pi/2$, it is not attained.
+\end{enumerate}
+\end{theorem}
+
+Since $c_2=\pi/2$, this settles attainment when $m\le2$. For $m\ge3$ we do not know what happens when $\pi/2\le|n|\theta<c_m$.
+
+\leavevmode\phantomsection\label{nt:xstar}Let $x_*=1.16556\ldots$ be the root of $\tan x=2x$ in $(0,\pi/2)$, let $\kappa=\sin^2x_*/x_*=0.72461\ldots$, and let $h$ be the least concave majorant of $\sin^2$ on $[0,\pi/2]$:
+\begin{equation}\label{eq:h}
+h(\theta)=\begin{cases}\kappa\theta,&0\le\theta\le x_*,\\ \sin^2\theta,&x_*\le\theta\le\pi/2.\end{cases}
+\end{equation}
+
+The constant $\kappa$ is the one in \cite[Theorem~2.2]{ShmaloSFF}, where it is shown to be the best constant in the linear bound $V_N(J,t)\le Ca_N|t|$ for Jacobi matrices. The next statement is its counterpart on the circle.
+
+\begin{corollary}\label{cor:linear}
+For all $\mu$, $N$ and $n\in\Z$,
+\begin{equation}\label{eq:linear}
+V_{N,n}(\mu)\le |n|\,h\bigl(\theta_N(\mu)\bigr),
+\end{equation}
+and for each $\theta\in[0,\pi/2]$ the number $h(\theta)$ is the supremum of $V_{N,n}(\mu)/n$ over all $N,n\ge1$ and all $\mu$ with $\theta_N(\mu)=\theta$. Hence $V_{N,n}(\mu)\le|n|\,(1-|\alpha_{N-1}|^2)$ whenever $|\alpha_{N-1}|\le\cos x_*=0.3942\ldots$, with equality for a suitable $\mu$ with any prescribed such $\alpha_{N-1}$ if $|n|\le N$.
+\end{corollary}
+
+\subsection{Results for Jacobi matrices}\label{sec:jacresults}
+\leavevmode\phantomsection\label{nt:J}Let $J$ be a self-adjoint Jacobi matrix on $\ell^2(\{0,1,2,\dots\})$, with canonical basis $(e_j)$:
+\begin{equation}\label{eq:jacobi}
+Je_j=a_je_{j-1}+b_je_j+a_{j+1}e_{j+1},\qquad a_j>0\ (j\ge1),\quad a_0=0,\quad b_j\in\R .
+\end{equation}
+$J$ may be unbounded; we then take any self-adjoint extension of the matrix defined on finitely supported vectors. Let $P$ project onto $\spann\{e_0,\dots,e_{N-1}\}$, $Q=I-P$, and
+\begin{equation}\label{eq:VJ}
+V_N(J,t)=\|Qe^{itJ}P\|_{\HS}^2 .
+\end{equation}
+If $\mu$ is the spectral measure of $e_0$, then $V_N(J,t)$ is the variance of $\sum_je^{itx_j}$ in the orthogonal polynomial ensemble of $\mu$ on the line (\cref{lem:var}). \leavevmode\phantomsection\label{nt:classJ}Let $\mathcal J_N(a)$ be the set of all such $J$ with $a_N=a$.
+
+The upper bounds for these matrices are known. Let $E=\spann\{e_0,\dots,e_{N-1}\}$, and for $x\ge0$ put
+\begin{equation}\label{eq:Psi}
+\Psi_N(x)=\max\Bigl\{\sum_{i=1}^N\sin^2\varphi_i:\ \varphi\in[0,\pi/2]^N,\ \sum_{i=1}^N\varphi_i\le x\Bigr\}.
+\end{equation}
+By \cite[Theorem~2.2]{ShmaloSFF}, for every $J\in\mathcal J_N(a)$ and every $t$ the principal angles between $E$ and $e^{itJ}E$ have sum at most $a|t|$; moreover $V_N(J,t)\le\Psi_N(a|t|)\le\kappa a|t|$, and $V_N(J,t)\le\sin^2(at)$ if $a|t|\le\pi/2$; and $\kappa$ is the supremum of $V_N(J,t)/(at)$ over $J\in\mathcal J_N(a)$ and $t>0$. The last assertion is a supremum over all times. At a fixed time, the matrices used in its proof, \leavevmode\phantomsection\label{nt:eps}which have $a_N=a$, $a_j=\varepsilon$ for $j\ne N$ and $b_j=0$, satisfy $V_N(J,t)\to\sin^2(at)$ as $\varepsilon\downarrow0$; hence $\sin^2(at)$ is the supremum at time $t$ when $a|t|\le\pi/2$. For $a|t|>\pi/2$ that theorem gives the upper bound $\Psi_N(a|t|)$, but it does not evaluate it, nor show in general that it is the supremum at that time. It does not address whether the supremum at a given time is attained.
+
+By \cref{lem:F} one has $\Psi_N=F_N$, and the following theorem describes the supremum at every time.
+
+\begin{theorem}\label{thm:jacobi}
+Let $N\ge1$, $a>0$ and $t\ne0$.
+\begin{enumerate}
+\item $\displaystyle\sup_{J\in\mathcal J_N(a)}V_N(J,t)=F_N(a|t|)=\Psi_N(a|t|)$.
+\item If $a|t|\le N\pi/2$, then $V_N(J,t)<F_N(a|t|)$ for every $J\in\mathcal J_N(a)$.
+\item If $c_N\le a|t|\le N\pi/2$, the value $F_N(a|t|)$ is attained by a finite $2N\times2N$ Jacobi matrix with $a_N=a$, that is, once $a_{2N}=0$ is allowed. If some of the $a_j$ with $j\ne N$ are allowed to vanish, the value is attained for every $a|t|\le N\pi/2$.
+\end{enumerate}
+\end{theorem}
+
+\Cref{fig:bound} shows the bound for $N=3$ as a function of $x=a_N|t|$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_bound.pdf}
+\caption{The case $N=3$. Black curves: $F_1$, $F_2$ and $F_3$; red line: $\kappa x$. Grey dots: $V_3(J,t)$ for $6000$ random $8\times8$ Jacobi matrices with $a_3=1$ (a simulation with fixed seed; the other $a_j$ and the $b_j$ are random). Circles: $V_k(J,t)$, computed numerically, for the matrices of \cref{prop:line} with all $\varphi_j=x/k$, where $k$ attains the maximum in $F_3(x)$ and $x/k<\pi/2$; here the projection is onto the first $k$ basis vectors and $a_k|t|=x$.}
+\label{fig:bound}
+\end{figure}
+
+
+For $a|t|\le\pi/2$, part~(1), and the fact that the value is attained once some $a_j$ with $j\ne N$ are allowed to vanish, follow from the construction in \cite[Theorem~2.2]{ShmaloSFF} recalled above. We do not treat attainment for $a|t|>N\pi/2$.
+
+\leavevmode\phantomsection\label{nt:block}Let now $H$ be a self-adjoint block Jacobi matrix with blocks of size $l\ge1$: its diagonal blocks are Hermitian, its off-diagonal blocks $A_1,A_2,\dots$ are invertible $l\times l$ matrices, and $A_j$ couples the blocks $j$ and $j+1$. Let $P$ project onto the first $N$ blocks, put $d=Nl$, and set $V_N(H,t)=\|Qe^{itH}P\|_{\HS}^2$. \leavevmode\phantomsection\label{nt:maj}For vectors with nonnegative entries, $x\prec_w y$ (weak majorisation) means that for every $k$ the sum of the $k$ largest entries of $x$ is at most the corresponding sum for $y$; if moreover the total sums agree we write $x\prec y$. The shorter vector is padded with zeros.
+
+\begin{theorem}\label{thm:block}
+Let $\sigma_1\ge\dots\ge\sigma_l>0$ and $t\ne0$. The supremum of $V_N(H,t)$ over all block Jacobi matrices for which $A_N$ has singular values $\sigma=(\sigma_1,\dots,\sigma_l)$ equals
+\begin{equation}\label{eq:block}
+\max\Bigl\{\sum_{i=1}^{d}\sin^2\vartheta_i:\ \vartheta\in[0,\pi/2]^d,\ \vartheta\prec_w|t|\,\sigma\Bigr\}.
+\end{equation}
+\end{theorem}
+
+For $l=1$ the maximum in \eqref{eq:block} is $\Psi_N(\sigma_1|t|)$, and the statement is that of \cref{thm:jacobi}(1).
+
+\section{Principal angles and the upper bounds}\label{sec:angles}
+
+\subsection{The variance}
+\begin{lemma}\label{lem:var}
+Let $P$ be the projection kernel of an $N$-point determinantal ensemble with kernel \eqref{eq:ope}, on the circle or on the line, and let $M_f$ be multiplication by a bounded function $f$. Then $\Var\sum_jf(z_j)=\|(I-P)M_{\bar f}P\|_{\HS}^2$. In particular $V_{N,n}(\mu)=\|QU^nP\|_{\HS}^2$.
+\end{lemma}
+\noindent For orthogonal polynomial ensembles on the line see also \cite[Lemma~2.1]{ShmaloSFF}.
+\begin{proof}
+The first two correlation functions of the ensemble are $K_N(z,z)$ and $K_N(z,z)K_N(w,w)-|K_N(z,w)|^2$. Hence
+\[
+\Var\sum_jf(z_j)=\Tr(PM_fM_{\bar f}P)-\Tr(PM_fPM_{\bar f}P)=\Tr\bigl(PM_f(I-P)M_{\bar f}P\bigr).
+\]
+For a unitary $W$ one has $\|QWP\|_{\HS}^2=N-\|PWP\|_{\HS}^2=\|QW^*P\|_{\HS}^2$, which gives the second statement.
+\end{proof}
+
+\subsection{Angles}
+\leavevmode\phantomsection\label{nt:angles}For subspaces $X,Y$ of a Hilbert space with $\dim X=\dim Y=d<\infty$, let $\Theta(X,Y)=(\vartheta_1\ge\dots\ge\vartheta_d)\subset[0,\pi/2]$ be the principal angles: the numbers $\sin\vartheta_i$ are the singular values of $(I-P_Y)P_X$ restricted to $X$, and \leavevmode\phantomsection\label{nt:PY}$P_Y$ is the projection onto $Y$. They are symmetric in $X$ and $Y$. Thus \cref{lem:var} reads
+\begin{equation}\label{eq:sumsin}
+V_{N,n}(\mu)=\sum_{i=1}^N\sin^2\vartheta_i,\qquad(\vartheta_i)=\Theta(\Pol,U^n\Pol).
+\end{equation}
+By the theorem of Qiu, Zhang and Li, in the form \cite[Theorem~3.1]{KnyazevArgentati07}, $|\Theta(X,Z)-\Theta(Y,Z)|\prec_w\Theta(X,Y)$ for three such subspaces. (All three lie in a finite-dimensional space.) Summing the $k$ largest entries of $\Theta(X,Z)\le\Theta(Y,Z)+|\Theta(X,Z)-\Theta(Y,Z)|$ gives, for every $k$,
+\begin{equation}\label{eq:triangle}
+\sum_{i\le k}\vartheta_i(X,Z)\le\sum_{i\le k}\vartheta_i(X,Y)+\sum_{i\le k}\vartheta_i(Y,Z).
+\end{equation}
+\leavevmode\phantomsection\label{nt:d}In particular $d(X,Y)=\sum_i\vartheta_i(X,Y)$ is a metric, invariant under unitaries.
+
+\begin{lemma}\leavevmode\phantomsection\label{lem:onestep}
+$\Theta(\Pol,U\Pol)=(\theta,0,\dots,0)$ with $\theta=\theta_N(\mu)$. \leavevmode\phantomsection\label{nt:ge}If $\theta>0$ and $g=\Phi_{N-1}/\|\Phi_{N-1}\|$, $e=\Phi_N/\|\Phi_N\|$, then $QUP=\sin\theta\,\ip{\cdot}{g}\,e$.
+\end{lemma}
+\begin{proof}
+Write $f\in\Pol$ as $f=f_0+c\,\Phi_{N-1}$ with $\deg f_0\le N-2$. By \eqref{eq:szego}, $zf=zf_0+c\,\Phi_N+c\,\bar\alpha_{N-1}\Phi_{N-1}^*$. Here $zf_0$ and $\Phi_{N-1}^*$ lie in $\Pol$ and $\Phi_N\perp\Pol$, so $QUf=c\,\Phi_N$. Now use $\|\Phi_N\|=\sin\theta\,\|\Phi_{N-1}\|$.
+\end{proof}
+
+The next proposition is the counterpart on the circle of the angle bound of \cite[Theorem~2.2]{ShmaloSFF}, and is obtained by the same subdivision argument, with $U^n$ in place of $e^{itJ}$.
+
+\begin{proposition}\label{prop:upper}
+For $n\ge1$, $\sum_i\vartheta_i(\Pol,U^n\Pol)\le n\theta_N(\mu)$, and at most $\min(n,N)$ of these angles are nonzero. Consequently $V_{N,n}(\mu)\le\sup\sum_{i\le m}\sin^2\varphi_i$, where $m=\min(n,N)$ and the supremum is over $\varphi\in[0,\pi/2]^m$ with $\sum\varphi_i\le n\theta_N(\mu)$.
+\end{proposition}
+\begin{proof}
+By the triangle inequality and invariance, $d(\Pol,U^n\Pol)\le\sum_{j=0}^{n-1}d(U^j\Pol,U^{j+1}\Pol)=n\,d(\Pol,U\Pol)$, and \cref{lem:onestep} applies. If $n<N$, then $U^n$ maps the $(N-n)$-dimensional space of polynomials of degree less than $N-n$ into $\Pol$, so at least $N-n$ angles vanish. Now use \eqref{eq:sumsin}. Negative $n$ give the same variance.
+\end{proof}
+
+For a Jacobi matrix and the span of its first $N$ basis vectors, the bound on the sum of all $N$ angles in the next proposition is that of \cite[Theorem~2.2]{ShmaloSFF}. The general form is needed for block matrices.
+
+\begin{proposition}[known, cf.\ \cite{Neretin01,ALV}]\label{prop:speed}
+Let $H$ be self-adjoint, let $E\subset\Dom H$ have finite dimension $d$, let $P$ be the projection onto $E$, and let $s_1\ge s_2\ge\dots$ be the singular values of $(I-P)HP$. Then $\Theta(E,e^{itH}E)\prec_w|t|\,(s_1,\dots,s_d)$.
+\end{proposition}
+\begin{proof}
+Let $t_r=t/r$. By \eqref{eq:triangle} and invariance, each sum of the $k$ largest angles between $E$ and $e^{itH}E$ is at most $r$ times the same sum for $E$ and $e^{it_rH}E$. Since $E\subset\Dom H$ is finite-dimensional, $(I-P)e^{it_rH}P=it_r(I-P)HP+o(t_r)$ in norm, so $\vartheta_i(E,e^{it_rH}E)=|t_r|s_i+o(t_r)$. Let $r\to\infty$.
+\end{proof}
+
+\subsection{The extremal function}
+The maximum in \cref{prop:upper} is $\Psi_m(n\theta_N(\mu))$ in the notation of \eqref{eq:Psi}. That $\Psi_m(x)=\sin^2x$ for $x\le\pi/2$ is shown in the proof of \cite[Theorem~2.2]{ShmaloSFF} by merging angles. We need the value for all $x$, and a description of the maximisers for $x<\pi/2$.
+
+\begin{lemma}\label{lem:F}
+For $m\ge1$ and $x\ge0$, the maximum of $\sum_{i\le m}\sin^2\varphi_i$ over $\varphi\in[0,\pi/2]^m$ with $\sum\varphi_i\le x$ equals $F_m(x)$; that is, $\Psi_m=F_m$. If $x<\pi/2$, every maximiser has at most one nonzero entry, and that entry equals $x$.
+\end{lemma}
+\begin{proof}
+The inequality ``$\ge$'' is clear from \eqref{eq:F}, both sides vanish if $x=0$, and both equal $m$ if $x\ge m\pi/2$. Let $0<x<m\pi/2$. A maximiser has $\sum\varphi_i=x$, because $\sin^2$ increases strictly on $[0,\pi/2]$. For two entries $a,b$ with $s=a+b$,
+\begin{equation}\label{eq:pair}
+\sin^2a+\sin^2b=1-\cos s\,\cos(a-b).
+\end{equation}
+If $a,b>0$ and $s<\pi/2$, replacing $(a,b)$ by $(s,0)$, the merging step of \cite{ShmaloSFF}, strictly increases \eqref{eq:pair}. This proves the last assertion, and hence the formula for $x<\pi/2$. If $s=\pi/2$, the same replacement leaves \eqref{eq:pair} unchanged. If $s>\pi/2$ and $a\ne b$, replacing $(a,b)$ by $(s/2,s/2)$ strictly increases \eqref{eq:pair}.
+
+For $x=\pi/2$ we may therefore merge entries until only one is nonzero, so the maximum is $1=F_m(\pi/2)$. Let $x>\pi/2$. Suppose a maximiser had nonzero entries $a,b$ with $a+b=\pi/2$. Merging them gives a maximiser with an entry $\pi/2$ and, as $x>\pi/2$, another nonzero entry $c$. The last replacement above shows $c=\pi/2$. Then $a$ and $c$ are entries of the original maximiser with $a+c>\pi/2$ and $a\ne c$, which is impossible. So no two nonzero entries have sum $\pi/2$, and by the first replacement none have a smaller sum. Every two of them therefore have sum larger than $\pi/2$, and hence are equal. If there are $k$ of them, the value is $k\sin^2(x/k)$ with $x/k\le\pi/2$.
+\end{proof}
+
+\section{Extremal measures}\label{sec:measures}
+
+\subsection{Two alternating sets}
+\leavevmode\phantomsection\label{nt:Z}Let $\Lambda$ and $\Gamma$ be sets of $k$ points of $\T$ whose union $Z$ has $2k$ points and alternates: going around the circle, one meets points of $\Lambda$ and of $\Gamma$ in turn. Put $\omega(z)=\prod_{\zeta\in Z}(z-\zeta)$ and let
+\begin{equation}\label{eq:mu}
+\mu=c\sum_{\zeta\in Z}\frac{\delta_\zeta}{|\omega'(\zeta)|},\qquad c^{-1}=\sum_{\zeta\in Z}\frac1{|\omega'(\zeta)|}.
+\end{equation}
+Note that $|\omega'(\zeta)|$ is the product of the distances from $\zeta$ to the other points of $Z$.
+
+\begin{lemma}\label{lem:balance}
+$\int_\Lambda f\,d\mu=\int_\Gamma f\,d\mu$ for every $f(z)=\sum_{|j|<k}f_jz^j$.
+\end{lemma}
+\begin{proof}
+Lagrange interpolation at the $2k$ points of $Z$ gives $\sum_{\zeta\in Z}\zeta^j/\omega'(\zeta)=0$ for $0\le j\le2k-2$. Order the points as $\zeta_s=e^{it_s}$ with $t_1<\dots<t_{2k}<t_1+2\pi$, and put $T=\sum t_s$. From $e^{it_s}-e^{it_r}=2i\,e^{i(t_s+t_r)/2}\sin\frac{t_s-t_r}2$,
+\[
+\omega'(\zeta_s)=(2i)^{2k-1}e^{iT/2}\,e^{i(k-1)t_s}\prod_{r\ne s}\sin\frac{t_s-t_r}2 ,
+\]
+and the last product has the sign $(-1)^{s}$. Hence $\zeta_s^{k-1}/\omega'(\zeta_s)=C(-1)^s/|\omega'(\zeta_s)|$ with a constant $C\ne0$. Therefore $\sum_s(-1)^s\zeta_s^{\,j}/|\omega'(\zeta_s)|=0$ for $|j|\le k-1$, which is the claim.
+\end{proof}
+
+Consequently $\Lambda$ and $\Gamma$ each carry mass $\frac12$, and for $p,q\in\Pol_k$,
+\begin{equation}\label{eq:half}
+\int_\Lambda p\bar q\,d\mu=\int_\Gamma p\bar q\,d\mu=\tfrac12\ip pq .
+\end{equation}
+
+\begin{remark}
+\leavevmode\phantomsection\label{nt:PLambda}Let $P_\Lambda(z)=\prod_{\lambda\in\Lambda}(z-\lambda)$, and similarly $P_\Gamma$. These are paraorthogonal polynomials of $\mu$, whose interlacing zeros are studied in \cite{SimonPOPUC}, and \eqref{eq:half} says that $\mu$ is the average of two Szeg\H o quadrature measures with the same moments.
+\end{remark}
+
+\begin{proposition}\label{prop:construction}
+Let $1\le k\le n$, let $\varphi_0,\dots,\varphi_{k-1}\in(0,\pi)$, put $\theta=\frac1n\sum\varphi_j$, and take
+\begin{equation}\label{eq:points}
+\Lambda=\{e^{2\pi ij/n}\},\qquad\Gamma=\{e^{2\pi ij/n}e^{-2i\varphi_j/n}\},\qquad0\le j<k .
+\end{equation}
+Then the measure \eqref{eq:mu} has $|\alpha_{k-1}(\mu)|=|\cos\theta|$ and $V_{k,n}(\mu)=\sum_j\sin^2\varphi_j$.
+\end{proposition}
+\begin{proof}
+The two sets alternate because $0<2\varphi_j/n<2\pi/n$ and $k\le n$. We claim that $\Phi_k=\frac12(P_\Lambda+P_\Gamma)$. It is monic, and for $j<k$, since $P_\Lambda$ vanishes on $\Lambda$ and $P_\Gamma$ on $\Gamma$,
+\[
+\int(P_\Lambda+P_\Gamma)\bar z^j\,d\mu=\int_\Gamma P_\Lambda\bar z^j\,d\mu+\int_\Lambda P_\Gamma\bar z^j\,d\mu .
+\]
+Apply \eqref{eq:half} to $p=P_\Lambda-P_\Gamma\in\Pol_k$, $q=z^j$: as $p=P_\Lambda$ on $\Gamma$ and $p=-P_\Gamma$ on $\Lambda$, the right-hand side vanishes. By \eqref{eq:szego},
+\[
+|\alpha_{k-1}|=|\Phi_k(0)|=\tfrac12\Bigl|\prod_{\lambda\in\Lambda}\lambda+\prod_{\gamma\in\Gamma}\gamma\Bigr|=\tfrac12\bigl|1+e^{-2i\theta}\bigr|=|\cos\theta| .
+\]
+Now $z^n$ equals $1$ on $\Lambda$ and $e^{-2i\varphi_j}$ at the $j$-th point of $\Gamma$. \leavevmode\phantomsection\label{nt:Delta}Let $\Delta$ be multiplication by this last function on $L^2(\Gamma,2\mu)$. By \eqref{eq:half} the restriction map $R:\Pol_k\to L^2(\Gamma,2\mu)$ is unitary, and for $p,q\in\Pol_k$,
+\[
+\ip{U^np}q=\int_\Lambda p\bar q\,d\mu+\int_\Gamma z^np\bar q\,d\mu=\tfrac12\ip pq+\tfrac12\ip{\Delta Rp}{Rq}.
+\]
+So the compression $PU^nP$ on $\Pol_k$ is $\frac12R^*(1+\Delta)R$, with singular values $\frac12|1+e^{-2i\varphi_j}|=|\cos\varphi_j|$. Hence $V_{k,n}(\mu)=k-\sum\cos^2\varphi_j$.
+\end{proof}
+
+For instance, if all $\varphi_j$ are equal then $\Gamma=e^{-2i\theta/k}\Lambda$; if moreover $k=n$, the measure gives mass $1/(2n)$ to each of $2n$ points.
+
+\subsection{Larger ensembles}
+\begin{proposition}\label{prop:pad}
+Let $\nu$ be a measure with finitely many points and Verblunsky coefficients $\beta_0,\dots,\beta_{L-1}$, $|\beta_{L-1}|=1$, and let $1\le k\le L$, $r\ge1$. For $0<\varepsilon<1$ let $\mu_\varepsilon$ have Verblunsky coefficients
+\begin{equation}\label{eq:pad}
+\underbrace{0,\dots,0}_{r-1},\ -(1-\varepsilon),\ \beta_0,\beta_1,\dots,\beta_{L-1}.
+\end{equation}
+Then $\alpha_{r+k-1}(\mu_\varepsilon)=\beta_{k-1}$, and $V_{r+k,n}(\mu_\varepsilon)\to V_{k,n}(\nu)$ as $\varepsilon\downarrow0$.
+\end{proposition}
+\begin{proof}
+The first statement is read off from \eqref{eq:pad}. \leavevmode\phantomsection\label{nt:G}In the basis of orthonormal polynomials, multiplication by $z$ is the unitary Hessenberg matrix $G$, which factorises as \cite[Theorem~10.1]{SimonCMV}
+\[
+G=\Theta_0(\alpha_0)\Theta_1(\alpha_1)\cdots\Theta_{M-2}(\alpha_{M-2})\,\tilde\Theta(\alpha_{M-1}),
+\qquad\Theta(\alpha)=\begin{pmatrix}\bar\alpha&(1-|\alpha|^2)^{1/2}\\(1-|\alpha|^2)^{1/2}&-\alpha\end{pmatrix},
+\]
+where $M$ is the number of points, $\Theta_j(\alpha)$ acts as $\Theta(\alpha)$ on the coordinates $j,j+1$ (counted from $0$) and as the identity elsewhere, and $\tilde\Theta(\alpha)$ multiplies the last coordinate by $\bar\alpha$. The space $\Pol_j$ is spanned by the first $j$ coordinates. The right-hand side is continuous in the coefficients. At $\varepsilon=0$ the factor with coefficient $-1$ is diagonal with entries $-1,1$, so $G$ splits into a unitary $r\times r$ block and the matrix of $\nu$. The first block contributes nothing to $QG^nP$ when $\dim\Ran P=r+k$, and \cref{lem:var} gives the limit.
+\end{proof}
+
+\begin{proposition}\label{prop:saturated}
+Let $n>N$ and $N\pi/(2n)\le\theta\le\pi/2$. There is $\mu$ with $\theta_N(\mu)=\theta$ and $V_{N,n}(\mu)=N$.
+\end{proposition}
+\begin{proof}
+Let $\mu_1$ be the measure of \cref{prop:construction} with $k=N$ and all $\varphi_j=\pi/2$; then $\theta_N(\mu_1)=N\pi/(2n)$, $PU^nP=0$, and hence $\int z^{n+j}d\mu_1=0$ for $|j|<N$. \leavevmode\phantomsection\label{nt:m}Let $\mathsf m$ be normalised Lebesgue measure and $\mu_s=s\mu_1+(1-s)\mathsf m$, $s\in[0,1]$. Since $n>N$, the moments of $\mu_s$ of orders $n+j$, $|j|<N$, still vanish, so $U^n\Pol\perp\Pol$ in $L^2(\mu_s)$ and $V_{N,n}(\mu_s)=N$. As $s$ runs from $0$ to $1$, $\theta_N(\mu_s)$ varies continuously from $\pi/2$ to $N\pi/(2n)$.
+\end{proof}
+
+\begin{proposition}\label{prop:BS}
+Let $1\le n\le N$ and $|\alpha|<1$, and let $d\mu=(1-|\alpha|^2)\,|z^N-\bar\alpha|^{-2}\,d\mathsf m$. Then $\alpha_{N-1}(\mu)=\alpha$ and $V_{N,n}(\mu)=n(1-|\alpha|^2)$.
+\end{proposition}
+\begin{proof}
+This is the Poisson measure of the point $\bar\alpha$ pulled back by $z\mapsto z^N$. Hence $\int z^jd\mu=0$ unless $N$ divides $j$, and $\int z^Nd\mu=\bar\alpha$. It follows that $1,\dots,z^{N-1}$ are orthonormal, that $\Phi_N=z^N-\bar\alpha$, and so $\alpha_{N-1}=\alpha$. For $i<N-n$ we have $z^{n+i}\in\Pol$. For $N-n\le i<N$ put $\ell=n+i-N\in[0,n)$; then $z^{n+i}=\bar\alpha z^\ell+z^\ell\Phi_N$, and $z^\ell\Phi_N\perp\Pol$ by the moment relations, since $\ell<N$. So $PU^nP$ maps the orthonormal basis to distinct basis vectors, $N-n$ times with modulus $1$ and $n$ times with modulus $|\alpha|$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:main}}{Theorem 1.1}}
+We may take $n\ge1$. The upper bound is \cref{prop:upper,lem:F}, and $F_m$ is nondecreasing, which also covers $\theta_N(\mu)\le\theta$. For $\theta=0$ there is nothing to prove. Let $\theta>0$ and $x=n\theta$.
+
+If $x<m\pi/2$, \cref{lem:F} and its proof give a maximiser with $k\le m$ entries equal to $x/k\in(0,\pi/2]$ and the others zero. \Cref{prop:construction} with $\varphi_j=x/k$ gives $\nu$ with $\theta_k(\nu)=\theta$ and $V_{k,n}(\nu)=F_m(x)$. If $k=N$, take $\mu=\nu$. If $k<N$, \cref{prop:pad} with $r=N-k$ gives $\mu_\varepsilon$ with $\theta_N(\mu_\varepsilon)=\theta$ and $V_{N,n}(\mu_\varepsilon)\to F_m(x)$.
+
+If $x\ge m\pi/2$ and $m=N<n$, use \cref{prop:saturated}. If $m=n\le N$, then $\theta=\pi/2$, and \cref{prop:BS} with $\alpha=0$ gives $V_{N,n}=n$.\qed
+
+\section{Attainment and the linear bound}\label{sec:attain}
+\begin{lemma}\label{lem:cm}
+\leavevmode\phantomsection\label{nt:fk}Let $f_k(x)=k\sin^2\min(x/k,\pi/2)$ and $m\ge2$. There is a unique $c_m\in(0,(m-1)\pi/2]$ satisfying \eqref{eq:cm}; for $x>0$ one has $f_m(x)\ge f_{m-1}(x)$ exactly when $x\ge c_m$. Moreover $c_2=\pi/2$, $(m-1)x_*<c_m<mx_*$, and, for $x>0$, $f_m(x)\ge f_k(x)$ for all $k\le m$ exactly when $x\ge c_m$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:g}Let $g(y)=\sin^2y/y$ and $\tau=m/(m-1)$. For $0<x\le(m-1)\pi/2$ and $y=x/m$, we have $f_m(x)\ge f_{m-1}(x)$ if and only if $g(\tau y)/g(y)\le1$, where $0<y\le\pi/(2\tau)$. This ratio decreases strictly, since its logarithmic derivative is $2(\tau y\cot\tau y-y\cot y)/y<0$. It tends to $\tau>1$ as $y\to0$, and at $y=\pi/(2\tau)$ it equals $(m-1)/(m\cos^2\frac\pi{2m})$, which is $1$ for $m=2$ and less than $1$ for $m\ge3$. This gives $c_m$, with $c_2=\pi/2$. For $x>(m-1)\pi/2$ we have $f_{m-1}=m-1$ and $f_m(x)\ge f_m((m-1)\pi/2)\ge m-1$.
+
+The function $g$ increases on $(0,x_*]$ and decreases on $[x_*,\pi/2]$. Since $g(c_m/m)=g(c_m/(m-1))$, we get $c_m/m<x_*<c_m/(m-1)$. Hence $c_m$ increases with $m$. So if $x\ge c_m$ then $f_j(x)\ge f_{j-1}(x)$ for all $2\le j\le m$, and if $x<c_m$ then $f_{m-1}(x)>f_m(x)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:attain}]
+Take $n\ge1$ and put $x=n\theta$. (1) The case $x\ge m\pi/2$ was settled by attaining measures in the proof of \cref{thm:main}. Let $c_m\le x<m\pi/2$, so $F_m(x)=m\sin^2(x/m)$ by \cref{lem:cm}. If $m=N$, \cref{prop:construction} with $k=N$ applies. If $m=n<N$, then $F_m(x)=n\sin^2\theta$, which is attained by \cref{prop:BS} with $|\alpha|=\cos\theta$.
+
+(2) Here $F_m(x)=\sin^2x$. Suppose that $V_{N,n}(\mu)=\sin^2x$. By \cref{prop:upper,lem:F} the angles $\Theta(\Pol,U^n\Pol)$ are $(x,0,\dots,0)$. \leavevmode\phantomsection\label{nt:angle}For a unit vector $y$ and a subspace $X$ let $\angle(y,X)=\arccos\|P_Xy\|$. The triangle inequality for angles between lines gives
+\begin{equation}\label{eq:vector}
+\angle(y,X)\le\angle(y,Y)+\max_{u\in Y,\ \|u\|=1}\angle(u,X).
+\end{equation}
+Choose a unit vector $f\in\Pol$ with $\angle(U^nf,\Pol)=x$. By \eqref{eq:vector} with $X=\Pol$, $Y=U\Pol$, and by \cref{lem:onestep}, $\angle(U^{j+1}f,\Pol)\le\angle(U^jf,\Pol)+\theta$. The sum of these $n$ inequalities is an equality, so each is one: $\angle(U^jf,\Pol)=j\theta$ for $j\le n$. For $j=1$ this says $\|QUf\|=\sin\theta$, so $f$ is a multiple of $g$. Now $n\ge2$, because $m\ge2$, and $\theta<\pi/4$. The vector $U^2g$ makes the angle $\angle(Ug,\Pol)=\theta$ with $U\Pol$, and its normalised projection onto $U\Pol$ is $Uw$, where $w=PUg/\|PUg\|$. Since
+\[
+2\theta=\angle(U^2g,\Pol)\le\angle(U^2g,Uw)+\angle(Uw,\Pol)=\theta+\angle(Uw,\Pol),
+\]
+we get $\angle(Uw,\Pol)=\theta$, so $w$ is a multiple of $g$. Hence $Ug\in\spann\{g,e\}$. Since $N\ge2$, the constant $1$ belongs to $\Pol$ and is orthogonal to $g$; therefore $0=\ip{zg}1$. But \eqref{eq:szego} gives $\ip{z\Phi_{N-1}}1=\bar\alpha_{N-1}\ip{\Phi^*_{N-1}}1=\bar\alpha_{N-1}\|\Phi_{N-1}\|^2$. So $\alpha_{N-1}=0$, contradicting $\theta<\pi/2$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:linear}]
+\leavevmode\phantomsection\label{nt:htilde}Extend $h$ by $1$ on $[\pi/2,\infty)$. The extension $\tilde h$ is concave, vanishes at $0$, and dominates $u\mapsto\sin^2\min(u,\pi/2)$. Hence, for $k\le n$ and $\theta\in[0,\pi/2]$,
+\[
+k\sin^2\min\Bigl(\frac{n\theta}k,\frac\pi2\Bigr)\le k\,\tilde h\Bigl(\frac{n\theta}k\Bigr)\le n\,h(\theta),
+\]
+which with \cref{thm:main} gives \eqref{eq:linear}. For $\theta\ge x_*$, equality holds for the measures of \cref{prop:BS} with $N\ge n$. For $0<\theta<x_*$ take $N=n$ and $k=\lfloor n\theta/x_*\rfloor$; then $n\theta/k\to x_*$ and $k\sin^2(n\theta/k)/n\to\kappa\theta$. The case $\theta=0$ is trivial.
+\end{proof}
+
+\section{Jacobi matrices}\label{sec:jacobi}
+
+\subsection{Upper bound}
+Here $E=\spann\{e_0,\dots,e_{N-1}\}$ and $U_s=e^{isJ}$. By \cite[Theorem~2.2]{ShmaloSFF},
+\begin{equation}\label{eq:linebound}
+\sum_i\vartheta_i(E,U_tE)\le a_N|t|
+\end{equation}
+and $V_N(J,t)\le\Psi_N(a_N|t|)$, which equals $F_N(a_N|t|)$ by \cref{lem:F}. Also $V_N(J,-t)=V_N(J,t)$ because $J$ is real; so let $t>0$.
+
+\subsection{Extremal matrices}
+\begin{proposition}\label{prop:line}
+Let $k\ge1$, $t>0$ and $\varphi_0,\dots,\varphi_{k-1}\in(0,\pi)$. Let $\Lambda=\{2\pi j/t\}$, $\Gamma=\{(2\pi j-2\varphi_j)/t\}$, $0\le j<k$, let $\omega$ be the monic polynomial with zero set $Z=\Lambda\cup\Gamma$, and let $\mu$ be given by \eqref{eq:mu}. The $2k\times2k$ Jacobi matrix $J$ of $\mu$ satisfies
+\begin{equation}\label{eq:lineext}
+a_k=\frac1t\sum_{j=0}^{k-1}\varphi_j,\qquad V_k(J,t)=\sum_{j=0}^{k-1}\sin^2\varphi_j .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The points of $\Gamma$ and $\Lambda$ alternate on the line, and the sign of $\omega'$ alternates along the ordered points of $Z$. Since $\sum_{x\in Z}x^j/\omega'(x)=0$ for $0\le j\le2k-2$, we get $\int_\Lambda f\,d\mu=\int_\Gamma f\,d\mu$ for every polynomial $f$ of degree at most $2k-2$. The second identity in \eqref{eq:lineext} now follows as in the proof of \cref{prop:construction}, with $e^{itx}$ in place of $z^n$.
+
+For the first, let $P_\Lambda,P_\Gamma$ be the monic polynomials with zero sets $\Lambda,\Gamma$. The balance identity shows, as before, that $\Phi_k=\frac12(P_\Lambda+P_\Gamma)$ is the monic orthogonal polynomial. \leavevmode\phantomsection\label{nt:q}Put $q=\frac12(P_\Gamma-P_\Lambda)$, a polynomial of degree $k-1$ with leading coefficient $\frac12\bigl(\sum_{\lambda\in\Lambda}\lambda-\sum_{\gamma\in\Gamma}\gamma\bigr)=\sum_j\varphi_j/t$. Then $\Phi_k=q$ on $\Lambda$ and $\Phi_k=-q$ on $\Gamma$. Hence, for $j\le k-2$, $\int qx^j\,d\mu=\int_\Lambda\Phi_kx^j\,d\mu-\int_\Gamma\Phi_kx^j\,d\mu=0$, so $q$ is a multiple of $\Phi_{k-1}$; and $|q|=|\Phi_k|$ on $Z$. Therefore $a_k=\|\Phi_k\|/\|\Phi_{k-1}\|=\|q\|/\|\Phi_{k-1}\|$ is the leading coefficient of $q$.
+\end{proof}
+
+\begin{lemma}\label{lem:far}
+Let $t>0$, $a>a_\star=N\pi/(2t)$. There are $(2N+1)\times(2N+1)$ Jacobi matrices $J_R$, $R\to\infty$, with $a_N=a$ and $V_N(J_R,t)\to N$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:nuR}Let $\nu$ be the measure of \cref{prop:line} with $k=N$ and $\varphi_j=\pi/2$, so $a_N=a_\star$. For $c>0$ let $\nu_{R,c}$ be the normalisation of $\nu+cR^{-2N}\delta_R$. Let $\eta_j(R,c)$ be the minimum of $\int p^2d\nu+cR^{-2N}p(R)^2$ over monic $p$ of degree $j$, and $\eta_j$ the same with $c=0$. We claim that, uniformly for $c$ in compact subsets of $(0,\infty)$, $\eta_{N-1}(R,c)\to\eta_{N-1}$ and $\eta_N(R,c)\to\eta_N+c$. Upper bounds follow by inserting the monic orthogonal polynomials of $\nu$. For the lower bounds, a minimiser $p$ of degree $j\le N$ has bounded $\int p^2d\nu$, hence bounded coefficients, because $\nu$ has $2N>N$ points; therefore $p(R)=R^j(1+O(1/R))$. Since also $\int p^2d\nu\ge\eta_j$, the claim follows. Hence $a_N(\nu_{R,c})^2\to a_\star^2+c/\eta_{N-1}$. By continuity in $c$, for large $R$ there is $c_R$ in a fixed compact subset of $(0,\infty)$ with $a_N(\nu_{R,c_R})=a$. Since $c_RR^{-2N}R^{2N-2}\to0$, the integrals of $x^{i+j}$ and of $e^{itx}x^{i+j}$, $i,j<N$, converge to those for $\nu$. So $V_N(J_R,t)\to V_N(J_\nu,t)=N$, where $J_\nu$ is the matrix of $\nu$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:jacobi}}{Theorem 1.4}}
+\leavevmode\phantomsection\label{nt:Jcirc}(1) Put $x=at$. If $x\le N\pi/2$, choose $k\le N$ and $x/k\le\pi/2$ with $F_N(x)=k\sin^2(x/k)$, and let $J^\circ$ be the matrix of \cref{prop:line} with $\varphi_j=x/k$; it has $a_k=a$. If $x>N\pi/2$, let $k=N$ and let $J^\circ$ be as in \cref{lem:far}. Form a matrix in $\mathcal J_N(a)$ from the direct sum of an arbitrary Jacobi block of size $N-k$, the block $J^\circ$, and an arbitrary bounded Jacobi tail, by inserting couplings $\delta>0$ between consecutive blocks. As $\delta\to0$ these converge in norm to the direct sum, for which $V_N=V_k(J^\circ,t)$. Together with the upper bound this proves (1). For $x\le\pi/2$ one may take $k=1$; then $J^\circ$ is, up to a multiple of the identity, the two-level block used in the proof of \cite[Theorem~2.2]{ShmaloSFF}.
+
+(3) If $c_N\le x\le N\pi/2$, we may take $k=N$ by \cref{lem:cm} (for $N=1$, trivially). If some of the $a_j$ are allowed to vanish, take $\delta=0$.
+
+(2) Let $x\le N\pi/2$ and suppose that $V_N(J,t)=F_N(x)$ with $J\in\mathcal J_N(a)$. Write $d(s)=d(E,U_sE)$. Since $F_N$ increases strictly on $[0,N\pi/2]$, \cref{lem:F} and \eqref{eq:linebound} give $d(t)=at$. For $0\le s\le t$, we have $d(t)\le d(s)+d(E,U_{t-s}E)\le d(s)+a(t-s)$, hence $d(s)=as$.
+
+\leavevmode\phantomsection\label{nt:T}Let $T(s)=(I-P)U_sP$ on $E$. For $r\ge0$ and $1\le c\le N$,
+\begin{equation}\label{eq:entries}
+\ip{U_se_{N-c}}{e_{N+r}}=\frac{(is)^{r+c}}{(r+c)!}\,a_{N-c+1}\cdots a_{N+r}+O(s^{r+c+1}).
+\end{equation}
+\leavevmode\phantomsection\label{nt:order}We say that a quantity has the \emph{exact order} $s^p$ if it is bounded above and below by positive multiples of $s^p$ as $s\downarrow0$. All determinants $\det[1/(r+c)!]$, with $r$ running through $i$ distinct nonnegative integers and $c=1,\dots,i$, are nonzero: multiplying the row $r$ by $(r+i)!$ gives the entries $(r+c+1)(r+c+2)\cdots(r+i)$, monic polynomials in $r$ of degree $i-c$, and hence a Vandermonde determinant. Therefore, among the $i\times i$ minors of $T(s)$, the one with rows $r=0,\dots,i-1$ and columns $c=1,\dots,i$ has the exact order $s^{i^2}$ and every other one is $O(s^{i^2})$. (The rows with $r>N^2$ contribute only $O(s^{N^2+1})$ to $T(s)$ in norm, so it suffices to consider the remaining finite matrix.) Consequently the product of the $i$ largest singular values of $T(s)$ has the exact order $s^{i^2}$, and the $i$-th singular value $\sigma_i(s)$ has the exact order $s^{2i-1}$, $i\le N$.
+
+So for small $s>0$ the $\sigma_i$ are positive, distinct, smaller than $1$, and differentiable. Let $r_i$ and $l_i$ be the corresponding right and left singular vectors of $T(s)$, and $\sigma_i=\sin\vartheta_i$. There are orthonormal vectors $p_i\in E$ with $PU_sr_i=\cos\vartheta_i\,p_i$. As $T'(s)=i(I-P)JU_sP$, $(I-P)JP=a\ip{\cdot}{e_{N-1}}e_N$ and $T(s)r_i=\sigma_il_i$,
+\[
+\sigma_i'=\operatorname{Re}\ip{T'(s)r_i}{l_i}=\operatorname{Re}\Bigl(ia\cos\vartheta_i\,\ip{p_i}{e_{N-1}}\ip{e_N}{l_i}+i\sigma_i\ip{Jl_i}{l_i}\Bigr),
+\]
+and the last term is purely imaginary. Hence $\vartheta_i'=\operatorname{Re}\bigl(ia\,\ip{p_i}{e_{N-1}}\ip{e_N}{l_i}\bigr)$, and
+\[
+a=d'(s)=\sum_i\vartheta_i'\le a\sum_i|\ip{p_i}{e_{N-1}}|\,|\ip{e_N}{l_i}|\le a\Bigl(\sum_i|\ip{e_N}{l_i}|^2\Bigr)^{1/2}\le a .
+\]
+Thus $e_N$ lies in the range of $T(s)$: there is $u\in E$ with $(I-P)U_su=e_N$. In particular $\ip{U_su}{e_j}=0$ for $N<j\le 2N$. By \eqref{eq:entries}, every term in the expansion of the determinant of the matrix $\bigl[\ip{U_se_{N-c}}{e_{N+r}}\bigr]_{r,c=1}^N$ has the same order in $s$, and the leading coefficient is a nonzero multiple of $\det[1/(r+c)!]_{r,c=1}^N\ne0$. So this matrix is invertible for small $s>0$. Hence $u=0$, a contradiction.\qed
+
+\section{Block Jacobi matrices}\label{sec:block}
+\begin{proof}[Proof of \cref{thm:block}]
+Let $t>0$, which is no restriction by the identity used in \cref{lem:var}. The upper bound is \cref{prop:speed}, since the nonzero singular values of $(I-P)HP$ are those of $A_N$. Let $\varphi$ attain the maximum in \eqref{eq:block}. \leavevmode\phantomsection\label{nt:sigmaprime}Choose $\sigma'=(\sigma_1,\dots,\sigma_{j-1},\rho,0,\dots,0)$ with $0\le\rho\le\sigma_j$ and $t\sum\sigma'_i=\sum\varphi_i$. Then $\varphi\prec t\sigma'$. By the Schur--Horn theorem \cite[Theorem~1.1]{KaftalWeiss10} there is a real orthogonal $d\times d$ matrix $F$ such that $F\operatorname{diag}(\sigma',0)F^{\mathsf T}$ has diagonal entries $\varphi_i/t$. Let $F_l$ consist of the first $l$ columns of $F$, and set
+\[
+G=F_l\operatorname{diag}(\sigma')F_l^{\mathsf T},\qquad R=\operatorname{diag}\bigl((\sigma_i^2-\sigma_i'^2)^{1/2}\bigr)F_l^{\mathsf T}.
+\]
+\leavevmode\phantomsection\label{nt:HL}On $\C^d\oplus\C^d\oplus\C^l$, with $E$ the first summand, consider
+\begin{equation}\label{eq:HL}
+H_L=\begin{pmatrix}LD_1&G&R^{\mathsf T}\\G&LD_1&0\\R&0&LD_2\end{pmatrix},
+\end{equation}
+where $D_1$ ($d\times d$) and $D_2$ ($l\times l$) are real diagonal and their $d+l$ entries are distinct. The part $K=(I-P)H_LP$ has $K^*K=G^2+R^{\mathsf T}R=F_l\operatorname{diag}(\sigma^2)F_l^{\mathsf T}$, so its nonzero singular values are $\sigma$. Let $H_0=\operatorname{diag}(D_1,D_1,D_2)$ and $H_L=LH_0+W$. In the interaction picture only the entries of $W$ joining equal eigenvalues of $H_0$ survive as $L\to\infty$: that is,
+\[
+e^{itH_L}=e^{itLH_0}\bigl(e^{itW_0}+o(1)\bigr),
+\]
+where $W_0$ couples the $i$-th basis vectors of the two copies of $\C^d$ with strength $G_{ii}=\varphi_i/t$. The limit follows from one integration by parts in the differential equation satisfied by $e^{-itLH_0}e^{itH_L}$. Since $e^{itLH_0}$ preserves $E$, we get $\Theta(E,e^{itH_L}E)\to\Theta(E,e^{itW_0}E)$, whose entries are the $\varphi_i$. So $V\to\sum\sin^2\varphi_i$.
+
+It remains to pass to block Jacobi form. Consider all quadruples $(K_1,K_2,X,Y)$, where $K_1$ is a Hermitian matrix on $E$, $K_2$ a Hermitian matrix on $E^\perp=\C^{d+l}$, and $X:\C^l\to E$, $Y:\C^l\to E^\perp$ are isometries. They form a connected real-analytic manifold, and each defines a Hermitian operator on $E\oplus E^\perp$ with diagonal parts $K_1,K_2$ and coupling $Y\operatorname{diag}(\sigma)X^*$ from $E$ to $E^\perp$. Suppose that the block Krylov sequence of $K_1$ on $\Ran X$, of length $N$, spans $E$, and that of $K_2$ on $\Ran Y$, of length $N+1$, spans $E^\perp$. Then a unitary preserving $E$ takes the operator to a finite block Jacobi matrix with $2N+1$ blocks, invertible off-diagonal blocks, and $E$ as its first $N$ blocks. The two spanning conditions say that two Gram determinants do not vanish. These are real-analytic functions on the manifold, and they are not identically zero, as one sees from the block Jacobi matrix with $A_j=I$ $(j\ne N)$, $A_N=\operatorname{diag}(\sigma)$ and zero diagonal blocks. Hence the quadruples satisfying both conditions are dense. Approximating $H_L$ by the operators they define, and adding a bounded block Jacobi tail through a small coupling, gives admissible matrices with $V_N(H,t)$ as close to $\sum\sin^2\varphi_i$ as we wish.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+By \cref{thm:attain}, under the assumptions of \cref{thm:main} the supremum in \eqref{eq:main} is attained when $|n|\theta\ge c_m$ and is not attained when $m\ge2$ and $|n|\theta<\pi/2$. Since $c_2=\pi/2$, this settles attainment when $m\le2$. Is the supremum attained for $m\ge3$ and $\pi/2\le|n|\theta<c_m$?
+
+\section*{Code and data availability}
+The script that makes \cref{fig:bound} is posted at \url{https://github.com/yspennstate/circle-ope-sharp-variance}, and a description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}. No external datasets are used.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+
+\section*{Funding}
+{\emergencystretch=1em
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\par}
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+Claude agents (Anthropic, \texttt{claude-\allowbreak sonnet-5-6}, 26 and 27 December 2026), coordinated by a Claude Code session, proved the results of this paper and wrote its text. Initial problem notes for the Jacobi variance bound were drafted in Math Brain by a Codex agent (OpenAI, \texttt{gpt-6.3-astra}, 24 December 2026). One agent proved the Jacobi bound and the sharp constant that appear in~\cite[Theorem~2.2]{ShmaloSFF}; one refereed that result and identified its relation to the known Grassmannian geometry; one extended the results to the unit circle and to block Jacobi matrices; one refereed the extensions; and one wrote this paper. Further Claude agents (\texttt{claude-\allowbreak sonnet-5-6} and \texttt{claude-\allowbreak sonnet-5-5}, 27 December 2026) audited the finished paper, and their audits led to corrections. The coordinating session made Figure~\ref{fig:bound}. No interactive theorem prover was used. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{AlbeverioMotovilov22} S.~Albeverio and A.~K.~Motovilov, Optimal bounds on the speed of subspace evolution, \emph{J.\ Phys.\ A} \textbf{55} (2022), 235203, doi:10.1088/1751-8121/ac6bcf, \texttt{arXiv:2111.05677}.
+
+\bibitem{ALV} J.~Antezana, G.~Larotonda, and A.~Varela, Optimal paths for symmetric actions in the unitary group, \emph{Commun.\ Math.\ Phys.} \textbf{328} (2014), 481--497, doi:10.1007/s00220-014-2041-x, \texttt{arXiv:1107.2439} (theorem numbers refer to this version).
+
+\bibitem{BreuerDuits16} J.~Breuer and M.~Duits, Universality of mesoscopic fluctuations for orthogonal polynomial ensembles, \emph{Commun.\ Math.\ Phys.} \textbf{342} (2016), 491--531, doi:10.1007/s00220-015-2514-6, \texttt{arXiv:1411.5205}.
+
+\bibitem{BreuerOfner25} J.~Breuer and D.~Ofner, Mesoscopic universality for circular orthogonal polynomial ensembles, \emph{Commun.\ Math.\ Phys.} \textbf{406} (2025), 280, doi:10.1007/s00220-025-05444-w, \texttt{arXiv:2409.09803}.
+
+\bibitem{Hardy18} A.~Hardy, Polynomial ensembles and recurrence coefficients, \emph{Constr.\ Approx.} \textbf{48} (2018), 137--162, doi:10.1007/s00365-017-9413-3, \texttt{arXiv:1709.01287}.
+
+\bibitem{HAS22} N.~H\"ornedal, D.~Allan, and O.~S\"onnerborn, Extensions of the Mandelstam--Tamm quantum speed limit to systems in mixed states, \emph{New J.\ Phys.} \textbf{24} (2022), 055004, doi:10.1088/1367-2630/ac688a, \texttt{arXiv:2112.08017}.
+
+\bibitem{KaftalWeiss10} V.~Kaftal and G.~Weiss, An infinite dimensional Schur--Horn theorem and majorization theory, \emph{J.\ Funct.\ Anal.} \textbf{259} (2010), 3115--3162, doi:10.1016/j.jfa.2010.08.018, \texttt{arXiv:0710.5566}.
+
+\bibitem{KnyazevArgentati07} A.~V.~Knyazev and M.~E.~Argentati, Majorization for changes in angles between subspaces, Ritz values, and graph Laplacian spectra, \emph{SIAM J.\ Matrix Anal.\ Appl.} \textbf{29} (2007), 15--32, doi:10.1137/060649070, \texttt{arXiv:math/0508591}.
+
+\bibitem{Neretin01} Yu.~A.~Neretin, On Jordan angles and the triangle inequality in Grassmann manifolds, \emph{Geom.\ Dedicata} \textbf{86} (2001), 81--91, doi:10.1023/A:1011974705094, \texttt{arXiv:math/0005059}.
+
+\bibitem{ShmaloSFF} Y.~Shmalo, Filtered, finite-temperature, and multi-cut spectral form factors on the ramp and plateau for orthogonal polynomial ensembles, \emph{Zenodo}, 2026, doi:10.5281/zenodo.25668610.
+
+\bibitem{SimonFoot} B.~Simon, OPUC on one foot, \emph{Bull.\ Amer.\ Math.\ Soc.} \textbf{42} (2005), 431--460, doi:10.1090/S0273-0979-05-01075-X, \texttt{arXiv:math/0502485}.
+
+\bibitem{SimonPOPUC} B.~Simon, Rank one perturbations and the zeros of paraorthogonal polynomials on the unit circle, \emph{J.\ Math.\ Anal.\ Appl.} \textbf{329} (2007), 376--382, doi:10.1016/j.jmaa.2006.06.076, \texttt{arXiv:math/0606037}.
+
+\bibitem{SimonCMV} B.~Simon, CMV matrices: five years after, \emph{J.\ Comput.\ Appl.\ Math.} \textbf{208} (2007), 120--154, doi:10.1016/j.cam.2006.10.033, \texttt{arXiv:math/0603093} (theorem numbers refer to this version).
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026, \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Notation}
+% NOTATION
+{\small
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.43\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.19\textwidth} @{}}
+\toprule
+\textbf{Symbol or convention} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol or convention} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$\Z$, $\R$, $\C$, $i$ & Integers, reals, complex numbers; imaginary unit (where $i$ is not an index) & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:mu]{passage, p.~\pageref*{nt:mu}} \\[3pt]
+$\pi$, $e^{(\cdot)}$, $\sin$, $\cos$, $\arccos$, $\tan$, $\cot$, $\lfloor\cdot\rfloor$, $|\cdot|$ & The usual constant and functions; integer part; modulus & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:mu]{passage, p.~\pageref*{nt:mu}} \\[3pt]
+$\bar z$, ${}^*$ (operators), ${}^{\mathsf T}$, ${}'$, $\perp$, $\oplus$ & Conjugate; adjoint; transpose; derivative; orthogonality; direct sum & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:mu]{passage, p.~\pageref*{nt:mu}} \\[3pt]
+$\det$, $\deg$, $\operatorname{diag}$, $\dim$, $\operatorname{Re}$, $\spann$, $\min$, $\max$, $\sup$ & Determinant; degree; diagonal matrix; dimension; real part; linear span; extrema & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:mu]{passage, p.~\pageref*{nt:mu}} \\[3pt]
+$i$, $j$, $k$, $r$, $s$ (as subscripts or counters) & Indices; the local meanings of $k$, $r$ and $s$ are listed below & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:ope]{Eq.~(\ref*{eq:ope})} \\[3pt]
+$\in$, $\subset$, $\cup$, $\setminus$, $\times$, $\to$, $\downarrow$, $\sum$, $\prod$, $\int$, $!$ & The usual signs for sets, maps (the barred arrow included), limits, sums, products, integrals and factorials & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:mu]{passage, p.~\pageref*{nt:mu}} \\[3pt]
+$\T$, $\mu$ & Unit circle; probability measure on it (on the line in \cref{sec:jacobi}) & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:mu]{passage, p.~\pageref*{nt:mu}} \\[3pt]
+$N$ & Size of the ensemble; number of basis vectors or blocks projected on & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:mu]{passage, p.~\pageref*{nt:mu}} \\[3pt]
+$z_j$, $K_N$, $p_j$; $z$, $w$ (points) & Points of the ensemble; its kernel; orthonormal polynomials (inside \cref{sec:intro,sec:angles}); generic points & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:ope]{Eq.~(\ref*{eq:ope})} \\[3pt]
+$n$, $V_{N,n}(\mu)$ & Power; variance of $\sum_jz_j^n$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:Vdef]{Eq.~(\ref*{eq:Vdef})} \\[3pt]
+$\E$, $\Var$ & Expectation and variance, with $\Var X=\E|X-\E X|^2$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:Vdef]{Eq.~(\ref*{eq:Vdef})} \\[3pt]
+$\Phi_j$, $\Phi_j^*$ & Monic orthogonal polynomial of degree $j$; reversed polynomial & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:alpha]{passage, p.~\pageref*{nt:alpha}} \\[3pt]
+$\alpha_j$; sign convention & Verblunsky coefficients, $\Phi_{j+1}=z\Phi_j-\bar\alpha_j\Phi_j^*$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:szego]{Eq.~(\ref*{eq:szego})} \\[3pt]
+$\|\cdot\|$, $\ip{\cdot}{\cdot}$ & Norm and inner product, linear in the first argument & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:szego]{Eq.~(\ref*{eq:szego})} \\[3pt]
+$\theta_N(\mu)$, $\theta$ & The angle $\arccos|\alpha_{N-1}|$; a prescribed value of it & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:theta]{Eq.~(\ref*{eq:theta})} \\[3pt]
+$\Pol$, $\Pol_N$ & Polynomials of degree less than $N$ in $L^2(\mu)$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:EU]{passage, p.~\pageref*{nt:EU}} \\[3pt]
+$P$, $Q$, $U$, $I$ & Projection on the chosen $N$-block; $I-P$; multiplication by $z$; identity & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:EU]{passage, p.~\pageref*{nt:EU}} \\[3pt]
+$\|\cdot\|_{\HS}$, $\Tr$, $[\cdot,\cdot]$ & Hilbert--Schmidt norm; trace; commutator & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:EU]{passage, p.~\pageref*{nt:EU}} \\[3pt]
+$m$ & $\min(|n|,N)$ in statements on the circle & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[thm:main]{Thm.~\ref*{thm:main}} \\[3pt]
+$F_m(x)$ & Upper bound function $\max_{k\le m}k\sin^2\min(x/k,\pi/2)$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:F]{Eq.~(\ref*{eq:F})} \\[3pt]
+$k$ & Number of nonzero (or constructed) angles; also a summation index & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:F]{Eq.~(\ref*{eq:F})} \\[3pt]
+$c_m$ & Threshold beyond which $k=m$ is optimal & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:cm]{passage, p.~\pageref*{nt:cm}} \\[3pt]
+$x_*$, $\kappa$ & Root of $\tan x=2x$; $\sin^2x_*/x_*$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:xstar]{passage, p.~\pageref*{nt:xstar}} \\[3pt]
+$h$ & Least concave majorant of $\sin^2$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:h]{Eq.~(\ref*{eq:h})} \\[3pt]
+$J$, $e_j$, $a_j$, $b_j$ & Jacobi matrix, canonical basis, entries; self-adjoint extension if needed & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:J]{passage, p.~\pageref*{nt:J}} \\[3pt]
+$t$, $V_N(J,t)$ & Time; $\|Qe^{itJ}P\|_{\HS}^2$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:VJ]{Eq.~(\ref*{eq:VJ})} \\[3pt]
+$\mathcal J_N(a)$, $a$ & Jacobi matrices with all $a_j>0$ and $a_N=a$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:classJ]{passage, p.~\pageref*{nt:classJ}} \\[3pt]
+$x_j$, $x$ (on the line) & Points of the ensemble on the line; a point of $\R$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:VJ]{Eq.~(\ref*{eq:VJ})} \\[3pt]
+$\Psi_N(x)$ & Largest value of $\sum_{i\le N}\sin^2\varphi_i$ with $\sum\varphi_i\le x$; equal to $F_N(x)$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:Psi]{Eq.~(\ref*{eq:Psi})} \\[3pt]
+$\varepsilon$ & A small positive parameter (the couplings recalled in \cref{sec:jacresults}; the padding in \cref{prop:pad}) & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:eps]{passage, p.~\pageref*{nt:eps}} \\[3pt]
+$H$, $l$, $A_j$, $d=Nl$ & Block Jacobi matrix; block size; coupling blocks; dimension of projected space (in \cref{prop:speed} $H$ is any self-adjoint operator and $d=\dim E$) & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:block]{passage, p.~\pageref*{nt:block}} \\[3pt]
+$\sigma_i$, $\sigma$, $\sigma_1$ & Singular values of $A_N$; in \cref{sec:jacobi}, $\sigma_i(s)$ are those of $T(s)$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[thm:block]{Thm.~\ref*{thm:block}} \\[3pt]
+$\prec_w$, $\prec$ & Weak majorisation; majorisation; zero padding & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[nt:maj]{passage, p.~\pageref*{nt:maj}} \\[3pt]
+$\vartheta_i$, $\Theta(X,Y)$ & Principal angles, in decreasing order & \hyperref[sec:angles]{\S\ref*{sec:angles}} & \hyperref[nt:angles]{passage, p.~\pageref*{nt:angles}} \\[3pt]
+$P_X$, $P_Y$ & Orthogonal projection onto the subspace $X$ or $Y$ & \hyperref[sec:angles]{\S\ref*{sec:angles}} & \hyperref[nt:PY]{passage, p.~\pageref*{nt:PY}} \\[3pt]
+$d(X,Y)$, $d(s)$ & Sum of principal angles (a metric); in \cref{sec:jacobi}, $d(s)=d(E,U_sE)$ & \hyperref[sec:angles]{\S\ref*{sec:angles}} & \hyperref[nt:d]{passage, p.~\pageref*{nt:d}} \\[3pt]
+$X$, $Y$, $Z$ (subspaces), $k$ largest & Generic equidimensional subspaces; sums of the $k$ largest angles & \hyperref[sec:angles]{\S\ref*{sec:angles}} & \hyperref[eq:triangle]{Eq.~(\ref*{eq:triangle})} \\[3pt]
+$f$, $f_0$, $c$, $t_r$ (in proofs) & Elements of $\Pol$ and a scalar (\cref{lem:onestep}); time step $t/r$ (\cref{prop:speed}) & \hyperref[sec:angles]{\S\ref*{sec:angles}} & \hyperref[lem:onestep]{Lemma~\ref*{lem:onestep}} \\[3pt]
+$g$, $e$ & Normalised $\Phi_{N-1}$ and $\Phi_N$ & \hyperref[sec:angles]{\S\ref*{sec:angles}} & \hyperref[nt:ge]{passage, p.~\pageref*{nt:ge}} \\[3pt]
+$M_f$, $W$ & Multiplication by $f$; a unitary operator (in \cref{lem:var}) & \hyperref[sec:angles]{\S\ref*{sec:angles}} & \hyperref[lem:var]{Lemma~\ref*{lem:var}} \\[3pt]
+orthogonal polynomial ensemble; self-adjoint extension & Determinantal ensemble \eqref{eq:ope}; the choice made when $J$ is unbounded and not essentially self-adjoint & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:jacobi]{Eq.~(\ref*{eq:jacobi})} \\[3pt]
+triangle inequality (majorisation form) & Inequality for sums of the largest principal angles & \hyperref[sec:angles]{\S\ref*{sec:angles}} & \hyperref[eq:triangle]{Eq.~(\ref*{eq:triangle})} \\[3pt]
+paraorthogonal polynomial, Szeg\H o quadrature & $P_\Lambda$, $P_\Gamma$ and the rules on their zeros & \hyperref[sec:measures]{\S\ref*{sec:measures}} & \hyperref[nt:PLambda]{passage, p.~\pageref*{nt:PLambda}} \\[3pt]
+$R$ (far point), $\delta_R$, $c_R$ & Position of the added point mass, $R\to\infty$; the mass there; the value of $c$ that gives $a_N=a$ (in \cref{lem:far}) & \hyperref[sec:jacobi]{\S\ref*{sec:jacobi}} & \hyperref[nt:nuR]{passage, p.~\pageref*{nt:nuR}} \\[3pt]
+$r$, $c$ (local indices) & $r$: number of subdivisions (\cref{prop:speed}), padding length, row index in \eqref{eq:entries}; $c$: column index in \eqref{eq:entries}, mass parameter in \cref{lem:far} & \hyperref[sec:jacobi]{\S\ref*{sec:jacobi}} & \hyperref[eq:entries]{Eq.~(\ref*{eq:entries})} \\[3pt]
+Schur--Horn theorem; block Krylov sequence & Diagonals of Hermitian matrices with given eigenvalues; $X,HX,H^2X,\dots$ & \hyperref[sec:block]{\S\ref*{sec:block}} & \hyperref[nt:sigmaprime]{passage, p.~\pageref*{nt:sigmaprime}} \\[3pt]
+$E$, $\Dom H$, $\Ran$ & A finite-dimensional subspace (first $N$ basis vectors or blocks); domain; range & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:Psi]{Eq.~(\ref*{eq:Psi})} \\[3pt]
+$s_i$ & Singular values of $(I-P)HP$ & \hyperref[sec:angles]{\S\ref*{sec:angles}} & \hyperref[prop:speed]{Prop.~\ref*{prop:speed}} \\[3pt]
+$\varphi_i$, $\varphi$, $\varphi_0$ & Target angles and the vector they form & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:Psi]{Eq.~(\ref*{eq:Psi})} \\[3pt]
+$a$, $b$, $s=a+b$; $x$ & Two entries of $\varphi$ and their sum; argument of $F_m$ (in $\S\ref{sec:angles}$ and $\S\ref{sec:attain}$) & \hyperref[sec:angles]{\S\ref*{sec:angles}} & \hyperref[eq:pair]{Eq.~(\ref*{eq:pair})} \\[3pt]
+$\Lambda$, $\Gamma$, $Z$; ``alternate'' & Two interlacing $k$-point sets and their union & \hyperref[sec:measures]{\S\ref*{sec:measures}} & \hyperref[nt:Z]{passage, p.~\pageref*{nt:Z}} \\[3pt]
+$\omega$, $\delta_\zeta$, $c$ & Nodal polynomial of $Z$; point mass; normalising constant & \hyperref[sec:measures]{\S\ref*{sec:measures}} & \hyperref[eq:mu]{Eq.~(\ref*{eq:mu})} \\[3pt]
+$\zeta_s$, $t_s$, $T$, $C$, $f_j$ & Ordered points of $Z$, their arguments, sum of arguments, a constant, Fourier coefficients of $f$ & \hyperref[sec:measures]{\S\ref*{sec:measures}} & \hyperref[lem:balance]{Lemma~\ref*{lem:balance}} \\[3pt]
+$\lambda$, $\gamma$; $p$, $q$ & Points of $\Lambda$ and $\Gamma$; polynomials of degree less than $k$ & \hyperref[sec:measures]{\S\ref*{sec:measures}} & \hyperref[eq:half]{Eq.~(\ref*{eq:half})} \\[3pt]
+$\ell$ & Index shift $n+i-N$ & \hyperref[sec:measures]{\S\ref*{sec:measures}} & \hyperref[prop:BS]{Prop.~\ref*{prop:BS}} \\[3pt]
+$\int_\Lambda$, $\int_\Gamma$ & Integrals over the two halves of $\mu$ & \hyperref[sec:measures]{\S\ref*{sec:measures}} & \hyperref[lem:balance]{Lemma~\ref*{lem:balance}} \\[3pt]
+$P_\Lambda$, $P_\Gamma$ & Monic polynomials with zero sets $\Lambda$, $\Gamma$ & \hyperref[sec:measures]{\S\ref*{sec:measures}} & \hyperref[nt:PLambda]{passage, p.~\pageref*{nt:PLambda}} \\[3pt]
+$\Delta$, $R$ (restriction) & Multiplication by $z^n$ (or $e^{itx}$) on $\Gamma$; restriction map $\Pol_k\to L^2(\Gamma,2\mu)$ & \hyperref[sec:measures]{\S\ref*{sec:measures}} & \hyperref[nt:Delta]{passage, p.~\pageref*{nt:Delta}} \\[3pt]
+$\nu$, $\beta_j$, $\mu_\varepsilon$, $r$, $L$ & Seed measure, its coefficients, padded measure, padding length, number of points of $\nu$ & \hyperref[sec:measures]{\S\ref*{sec:measures}} & \hyperref[prop:pad]{Prop.~\ref*{prop:pad}} \\[3pt]
+$G$, $\Theta_j$, $\Theta(\alpha)$, $\tilde\Theta$, $M$ & Unitary Hessenberg matrix and its factors; number of points & \hyperref[sec:measures]{\S\ref*{sec:measures}} & \hyperref[nt:G]{passage, p.~\pageref*{nt:G}} \\[3pt]
+$\mathsf m$, $\mu_1$, $\mu_s$ & Lebesgue measure; saturating measure; their mixtures & \hyperref[sec:measures]{\S\ref*{sec:measures}} & \hyperref[nt:m]{passage, p.~\pageref*{nt:m}} \\[3pt]
+$f_k$ & One term of that maximum, $k\sin^2\min(x/k,\pi/2)$ & \hyperref[sec:attain]{\S\ref*{sec:attain}} & \hyperref[nt:fk]{passage, p.~\pageref*{nt:fk}} \\[3pt]
+$g(y)$, $\tau$ & $\sin^2y/y$; $m/(m-1)$ (inside \cref{lem:cm}) & \hyperref[sec:attain]{\S\ref*{sec:attain}} & \hyperref[nt:g]{passage, p.~\pageref*{nt:g}} \\[3pt]
+$\angle(y,X)$; $y$, $u$, $w$, $f$ & Angle between a unit vector and a subspace; unit vectors in that argument & \hyperref[sec:attain]{\S\ref*{sec:attain}} & \hyperref[nt:angle]{passage, p.~\pageref*{nt:angle}} \\[3pt]
+$\tilde h$ & Concave extension of $h$ & \hyperref[sec:attain]{\S\ref*{sec:attain}} & \hyperref[nt:htilde]{passage, p.~\pageref*{nt:htilde}} \\[3pt]
+$U_s$ & Unitary group $e^{isJ}$ of the Jacobi matrix & \hyperref[sec:jacobi]{\S\ref*{sec:jacobi}} & \hyperref[eq:linebound]{Eq.~(\ref*{eq:linebound})} \\[3pt]
+$q$ & Half the difference $(P_\Gamma-P_\Lambda)/2$ of two projections & \hyperref[sec:jacobi]{\S\ref*{sec:jacobi}} & \hyperref[nt:q]{passage, p.~\pageref*{nt:q}} \\[3pt]
+$J_\nu$; $\ell^2$ & Jacobi matrix of $\nu$; square-summable sequences & \hyperref[sec:jacobi]{\S\ref*{sec:jacobi}} & \hyperref[lem:far]{Lemma~\ref*{lem:far}} \\[3pt]
+$a_\star$, $\nu_{R,c}$, $J_R$, $\eta_j$ & Coupling of the seed; measure with a far point mass; its matrix; squared monic norms (in \cref{lem:far}, $a_\star=N\pi/(2t)$) & \hyperref[sec:jacobi]{\S\ref*{sec:jacobi}} & \hyperref[nt:nuR]{passage, p.~\pageref*{nt:nuR}} \\[3pt]
+$J^\circ$, $\delta$ & Finite extremal block; small coupling & \hyperref[sec:jacobi]{\S\ref*{sec:jacobi}} & \hyperref[nt:Jcirc]{passage, p.~\pageref*{nt:Jcirc}} \\[3pt]
+exact order $s^p$; $O(\cdot)$, $o(\cdot)$ & Two-sided bound by multiples of $s^p$; the usual Landau symbols & \hyperref[sec:jacobi]{\S\ref*{sec:jacobi}} & \hyperref[nt:order]{passage, p.~\pageref*{nt:order}} \\[3pt]
+$T(s)$, $r_i$, $l_i$, $p_i$, $u$ & $(I-P)U_sP$; its singular vectors; cosine-side vectors; a preimage of $e_N$ & \hyperref[sec:jacobi]{\S\ref*{sec:jacobi}} & \hyperref[nt:T]{passage, p.~\pageref*{nt:T}} \\[3pt]
+$\sigma'$, $\rho$, $F$, $F_l$, $G$, $R$ (blocks) & Truncated singular values and the Schur--Horn matrices (in \cref{sec:block}, $G$ and $R$ have this meaning) & \hyperref[sec:block]{\S\ref*{sec:block}} & \hyperref[nt:sigmaprime]{passage, p.~\pageref*{nt:sigmaprime}} \\[3pt]
+$H_L$, $L$, $D_1$, $D_2$, $H_0$, $W$, $W_0$, $K$, $K_1$, $K_2$, $X$, $Y$; block Jacobi form & Model operator with separated levels, the separation parameter $L\to\infty$, its parts, resonant coupling and coupling block; diagonal parts and isometries in the density argument; block tridiagonal form with $E$ as first $N$ blocks & \hyperref[sec:block]{\S\ref*{sec:block}} & \hyperref[nt:HL]{passage, p.~\pageref*{nt:HL}} \\[3pt]
+\end{longtable}
+}
+
+\end{document}

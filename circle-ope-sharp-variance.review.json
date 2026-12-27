@@ -1,0 +1,445 @@
+{
+ "source": "9a03f3bc25b19659a46bb9902b5d0372957d0994e5c03d95be571f83b79ee1bf",
+ "items": {
+  "70:target-row-1@nt:mu": {
+   "row": 1,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (\\C \\R \\Z) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-2@nt:mu": {
+   "row": 2,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (\\arccos \\cos \\cot \\lfloor \\pi \\rfloor \\sin \\tan e^{(\\cdot)}) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-3@nt:mu": {
+   "row": 3,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (\\barz \\mathsfT \\oplus \\perp) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-4@nt:mu": {
+   "row": 4,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (\\deg \\dim \\max \\min \\operatorname{Re} \\operatorname{diag} \\spann \\sup) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-5@eq:ope": {
+   "row": 5,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (k r s) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-6@nt:mu": {
+   "row": 6,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (\\downarrow \\setminus) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-11@eq:Vdef": {
+   "row": 11,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (\\Var) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-14@eq:szego": {
+   "row": 14,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (\\ip) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-15@eq:theta": {
+   "row": 15,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (\\theta) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-18@nt:EU": {
+   "row": 18,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (\\Tr) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-28@eq:VJ": {
+   "row": 28,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (x x_j) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-32@thm:block": {
+   "row": 32,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (\\sigma_i) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-35@nt:PY": {
+   "row": 35,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (P_X) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-36@nt:d": {
+   "row": 36,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (s) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-37@eq:triangle": {
+   "row": 37,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (k) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-38@lem:onestep": {
+   "row": 38,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (c f f_0 t_r) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-40@lem:var": {
+   "row": 40,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (W) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-47@eq:Psi": {
+   "row": 47,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (E H \\Dom \\Ran) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-48@prop:speed": {
+   "row": 48,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (s_i) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-49@eq:Psi": {
+   "row": 49,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (\\varphi_0) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-50@eq:pair": {
+   "row": 50,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (x) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-52@eq:mu": {
+   "row": 52,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (\\omega) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-53@lem:balance": {
+   "row": 53,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (C T \\zeta_s t_s) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-54@eq:half": {
+   "row": 54,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (\\gamma \\lambda) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-55@prop:BS": {
+   "row": 55,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (\\ell) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-59@prop:pad": {
+   "row": 59,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (\\beta_j) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-64@nt:angle": {
+   "row": 64,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (f w) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-66@eq:linebound": {
+   "row": 66,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (U_s) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-68@lem:far": {
+   "row": 68,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (J_\\nu \\ell^2) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-71@nt:order": {
+   "row": 71,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (o) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-72@nt:T": {
+   "row": 72,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (l_i p_i r_i u) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "70:target-row-74@nt:HL": {
+   "row": 74,
+   "reason": "Checked by script against the manuscript: the signs the linked passage does not show (H_0 K K_1 K_2 W W_0 X Y) occur in the text and are listed in this row; standard signs have no separate defining passage."
+  },
+  "66:c_1@sec:intro": {
+   "row": 22,
+   "reason": "c_1 is the value or index instance of the family c listed in row 22, used where it is introduced."
+  },
+  "66:s_1@sec:angles": {
+   "row": 48,
+   "reason": "s_1 is the value or index instance of the family s listed in row 48, used where it is introduced."
+  },
+  "70:\\alpha_{N-1}": {
+   "row": 13,
+   "reason": "\\alpha_{N-1} is the value or index instance of the family \\alpha listed in row 13, used where it is introduced."
+  },
+  "70:z_j^n": {
+   "row": 9,
+   "reason": "z_j^n is the value or index instance of the family z listed in row 9, used where it is introduced."
+  },
+  "70:a_N": {
+   "row": 25,
+   "reason": "a_N is the value or index instance of the family a listed in row 25, used where it is introduced."
+  },
+  "70:z_1": {
+   "row": 9,
+   "reason": "z_1 is the value or index instance of the family z listed in row 9, used where it is introduced."
+  },
+  "70:z_N": {
+   "row": 9,
+   "reason": "z_N is the value or index instance of the family z listed in row 9, used where it is introduced."
+  },
+  "70:L^2": {
+   "row": 0,
+   "reason": "L^2 is the value or index instance of the family L^2 listed in row 0, used where it is introduced."
+  },
+  "70:z^j": {
+   "row": 0,
+   "reason": "z^j is the value or index instance of the family z^j listed in row 0, used where it is introduced."
+  },
+  "70:\\Phi_{j+1}": {
+   "row": 12,
+   "reason": "\\Phi_{j+1} is the value or index instance of the family \\Phi listed in row 12, used where it is introduced."
+  },
+  "70:\\bar": {
+   "row": 0,
+   "reason": "\\bar is the value or index instance of the family \\bar listed in row 0, used where it is introduced."
+  },
+  "70:\\Phi_N": {
+   "row": 12,
+   "reason": "\\Phi_N is the value or index instance of the family \\Phi listed in row 12, used where it is introduced."
+  },
+  "70:z^{N-1}": {
+   "row": 0,
+   "reason": "z^{N-1} is the value or index instance of the family z^{N-1} listed in row 0, used where it is introduced."
+  },
+  "70:U^n": {
+   "row": 0,
+   "reason": "U^n is the value or index instance of the family U^n listed in row 0, used where it is introduced."
+  },
+  "70:e^{itJ}": {
+   "row": 0,
+   "reason": "e^{itJ} is the value or index instance of the family e^{itJ} listed in row 0, used where it is introduced."
+  },
+  "70:z^n": {
+   "row": 0,
+   "reason": "z^n is the value or index instance of the family z^n listed in row 0, used where it is introduced."
+  },
+  "70:c_2": {
+   "row": 22,
+   "reason": "c_2 is the value or index instance of the family c listed in row 22, used where it is introduced."
+  },
+  "70:e_0": {
+   "row": 25,
+   "reason": "e_0 is the value or index instance of the family e listed in row 25, used where it is introduced."
+  },
+  "70:e_{N-1}": {
+   "row": 25,
+   "reason": "e_{N-1} is the value or index instance of the family e listed in row 25, used where it is introduced."
+  },
+  "70:F_N": {
+   "row": 20,
+   "reason": "F_N is the value or index instance of the family F listed in row 20, used where it is introduced."
+  },
+  "70:c_N": {
+   "row": 22,
+   "reason": "c_N is the value or index instance of the family c listed in row 22, used where it is introduced."
+  },
+  "70:F_3": {
+   "row": 20,
+   "reason": "F_3 is the value or index instance of the family F listed in row 20, used where it is introduced."
+  },
+  "70:V_k": {
+   "row": 10,
+   "reason": "V_k is the value or index instance of the family V listed in row 10, used where it is introduced."
+  },
+  "70:\\varphi_j": {
+   "row": 49,
+   "reason": "\\varphi_j is the value or index instance of the family \\varphi listed in row 49, used where it is introduced."
+  },
+  "70:a_k": {
+   "row": 25,
+   "reason": "a_k is the value or index instance of the family a listed in row 25, used where it is introduced."
+  },
+  "70:e^{itH}": {
+   "row": 0,
+   "reason": "e^{itH} is the value or index instance of the family e^{itH} listed in row 0, used where it is introduced."
+  },
+  "70:\\sigma_l": {
+   "row": 32,
+   "reason": "\\sigma_l is the value or index instance of the family \\sigma listed in row 32, used where it is introduced."
+  },
+  "70:A_N": {
+   "row": 31,
+   "reason": "A_N is the value or index instance of the family A listed in row 31, used where it is introduced."
+  },
+  "70:\\vartheta": {
+   "row": 34,
+   "reason": "\\vartheta is the value or index instance of the family \\vartheta listed in row 34, used where it is introduced."
+  },
+  "70:M_\\barf": {
+   "row": 40,
+   "reason": "M_\\barf is the value or index instance of the family M listed in row 40, used where it is introduced."
+  },
+  "70:\\Phi_{N-1}": {
+   "row": 12,
+   "reason": "\\Phi_{N-1} is the value or index instance of the family \\Phi listed in row 12, used where it is introduced."
+  },
+  "70:U^j": {
+   "row": 0,
+   "reason": "U^j is the value or index instance of the family U^j listed in row 0, used where it is introduced."
+  },
+  "70:U^{j+1}": {
+   "row": 0,
+   "reason": "U^{j+1} is the value or index instance of the family U^{j+1} listed in row 0, used where it is introduced."
+  },
+  "70:e^{it_rH}": {
+   "row": 0,
+   "reason": "e^{it_rH} is the value or index instance of the family e^{it listed in row 0, used where it is introduced."
+  },
+  "70:\\Psi_m": {
+   "row": 29,
+   "reason": "\\Psi_m is the value or index instance of the family \\Psi listed in row 29, used where it is introduced."
+  },
+  "70:\\zeta": {
+   "row": 53,
+   "reason": "\\zeta is the value or index instance of the family \\zeta listed in row 53, used where it is introduced."
+  },
+  "70:\\omega'": {
+   "row": 0,
+   "reason": "\\omega' is the value or index instance of the family \\omega' listed in row 0, used where it is introduced."
+  },
+  "70:e^{it_s}": {
+   "row": 0,
+   "reason": "e^{it_s} is the value or index instance of the family e^{it listed in row 0, used where it is introduced."
+  },
+  "70:t_1": {
+   "row": 38,
+   "reason": "t_1 is the value or index instance of the family t listed in row 38, used where it is introduced."
+  },
+  "70:\\Pol_k": {
+   "row": 16,
+   "reason": "\\Pol_k is the value or index instance of the family \\Pol listed in row 16, used where it is introduced."
+  },
+  "70:\\barq": {
+   "row": 0,
+   "reason": "\\barq is the value or index instance of the family \\barq listed in row 0, used where it is introduced."
+  },
+  "70:\\varphi_{k-1}": {
+   "row": 49,
+   "reason": "\\varphi_{k-1} is the value or index instance of the family \\varphi listed in row 49, used where it is introduced."
+  },
+  "70:e^{2\\piij/n}": {
+   "row": 0,
+   "reason": "e^{2\\piij/n} is the value or index instance of the family e^{2\\piij/n} listed in row 0, used where it is introduced."
+  },
+  "70:\\alpha_{k-1}": {
+   "row": 13,
+   "reason": "\\alpha_{k-1} is the value or index instance of the family \\alpha listed in row 13, used where it is introduced."
+  },
+  "70:V_{k,n}": {
+   "row": 10,
+   "reason": "V_{k,n} is the value or index instance of the family V listed in row 10, used where it is introduced."
+  },
+  "70:\\Phi_k": {
+   "row": 12,
+   "reason": "\\Phi_k is the value or index instance of the family \\Phi listed in row 12, used where it is introduced."
+  },
+  "70:\\barz^j": {
+   "row": 0,
+   "reason": "\\barz^j is the value or index instance of the family \\barz^j listed in row 0, used where it is introduced."
+  },
+  "70:e^{-2i\\varphi_j}": {
+   "row": 0,
+   "reason": "e^{-2i\\varphi_j} is the value or index instance of the family e^{-2i\\varphi listed in row 0, used where it is introduced."
+  },
+  "70:\\beta_0": {
+   "row": 59,
+   "reason": "\\beta_0 is the value or index instance of the family \\beta listed in row 59, used where it is introduced."
+  },
+  "70:\\beta_{L-1}": {
+   "row": 59,
+   "reason": "\\beta_{L-1} is the value or index instance of the family \\beta listed in row 59, used where it is introduced."
+  },
+  "70:z^N": {
+   "row": 0,
+   "reason": "z^N is the value or index instance of the family z^N listed in row 0, used where it is introduced."
+  },
+  "70:z^{n+i}": {
+   "row": 0,
+   "reason": "z^{n+i} is the value or index instance of the family z^{n+i} listed in row 0, used where it is introduced."
+  },
+  "70:z^\\ell": {
+   "row": 0,
+   "reason": "z^\\ell is the value or index instance of the family z^\\ell listed in row 0, used where it is introduced."
+  },
+  "70:f_m": {
+   "row": 53,
+   "reason": "f_m is the value or index instance of the family f listed in row 53, used where it is introduced."
+  },
+  "70:f_{m-1}": {
+   "row": 53,
+   "reason": "f_{m-1} is the value or index instance of the family f listed in row 53, used where it is introduced."
+  },
+  "70:U^2": {
+   "row": 0,
+   "reason": "U^2 is the value or index instance of the family U^2 listed in row 0, used where it is introduced."
+  },
+  "70:x^j": {
+   "row": 0,
+   "reason": "x^j is the value or index instance of the family x^j listed in row 0, used where it is introduced."
+  },
+  "70:e^{itx}": {
+   "row": 0,
+   "reason": "e^{itx} is the value or index instance of the family e^{itx} listed in row 0, used where it is introduced."
+  },
+  "70:\\Phi_{k-1}": {
+   "row": 12,
+   "reason": "\\Phi_{k-1} is the value or index instance of the family \\Phi listed in row 12, used where it is introduced."
+  },
+  "70:R^{-2N}": {
+   "row": 0,
+   "reason": "R^{-2N} is the value or index instance of the family R^{-2N} listed in row 0, used where it is introduced."
+  },
+  "70:p^2": {
+   "row": 0,
+   "reason": "p^2 is the value or index instance of the family p^2 listed in row 0, used where it is introduced."
+  },
+  "70:\\eta_{N-1}": {
+   "row": 69,
+   "reason": "\\eta_{N-1} is the value or index instance of the family \\eta listed in row 69, used where it is introduced."
+  },
+  "70:\\eta_N": {
+   "row": 69,
+   "reason": "\\eta_N is the value or index instance of the family \\eta listed in row 69, used where it is introduced."
+  },
+  "70:x^{i+j}": {
+   "row": 0,
+   "reason": "x^{i+j} is the value or index instance of the family x^{i+j} listed in row 0, used where it is introduced."
+  },
+  "70:e_{N-c}": {
+   "row": 25,
+   "reason": "e_{N-c} is the value or index instance of the family e listed in row 25, used where it is introduced."
+  },
+  "70:e_{N+r}": {
+   "row": 25,
+   "reason": "e_{N+r} is the value or index instance of the family e listed in row 25, used where it is introduced."
+  },
+  "70:s^{i^2}": {
+   "row": 0,
+   "reason": "s^{i^2} is the value or index instance of the family s^{i^2} listed in row 0, used where it is introduced."
+  },
+  "70:T'": {
+   "row": 0,
+   "reason": "T' is the value or index instance of the family T' listed in row 0, used where it is introduced."
+  },
+  "70:e_N": {
+   "row": 25,
+   "reason": "e_N is the value or index instance of the family e listed in row 25, used where it is introduced."
+  },
+  "70:\\vartheta_i'": {
+   "row": 34,
+   "reason": "\\vartheta_i' is the value or index instance of the family \\vartheta listed in row 34, used where it is introduced."
+  },
+  "70:F_l^\\mathsfT": {
+   "row": 20,
+   "reason": "F_l^\\mathsfT is the value or index instance of the family F listed in row 20, used where it is introduced."
+  },
+  "70:\\C^d": {
+   "row": 0,
+   "reason": "\\C^d is the value or index instance of the family \\C^d listed in row 0, used where it is introduced."
+  },
+  "70:\\C^l": {
+   "row": 0,
+   "reason": "\\C^l is the value or index instance of the family \\C^l listed in row 0, used where it is introduced."
+  },
+  "70:R^\\mathsfT": {
+   "row": 0,
+   "reason": "R^\\mathsfT is the value or index instance of the family R^\\mathsfT listed in row 0, used where it is introduced."
+  },
+  "70:e^{itH_L}": {
+   "row": 0,
+   "reason": "e^{itH_L} is the value or index instance of the family e^{itH listed in row 0, used where it is introduced."
+  },
+  "70:e^{itLH_0}": {
+   "row": 0,
+   "reason": "e^{itLH_0} is the value or index instance of the family e^{itLH listed in row 0, used where it is introduced."
+  },
+  "70:e^{itW_0}": {
+   "row": 0,
+   "reason": "e^{itW_0} is the value or index instance of the family e^{itW listed in row 0, used where it is introduced."
+  },
+  "70:E^\\perp": {
+   "row": 0,
+   "reason": "E^\\perp is the value or index instance of the family E^\\perp listed in row 0, used where it is introduced."
+  }
+ }
+}
